@@ -1,0 +1,45 @@
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 18px;
+    min-height: 100vh;
+    margin: 0px;
+    padding: 0px;
+    background-color: #1F2937;
+}
+
+.Main {
+    display: flex;
+    margin: 0px;
+    padding: 100px;
+    height: 200px;          /* Keep this fixed height */
+    flex-shrink: 0;         /* Add this - prevents shrinking */
+    justify-content: space-around;
+}
+
+.Main .btnRock, .btnPaper, .btnScissors {
+    align-self: center;
+    background-color: #9ea2a8;
+    color: #F9FAF8;
+    padding: 6px 20px;           
+    border: 2px solid rgb(24, 216, 100);   
+    border-radius: 8px;             
+    font-size: 16px;           
+    font-weight: 500; 
+}
+
+.results {
+    padding: 20px;
+    color: #F9FAF8;
+    text-align: center;
+    font-size: 18px; 
+    height: 80px;
+    width: 500px;
+    margin: 0 auto;
+}
+
+.results div {
+    margin: 10px 0;
+}
+

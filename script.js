@@ -1,29 +1,6 @@
 let humanScore = 0;
 let computerScore = 0;
 
-function playGame() {
-    let roundResult = "";
-    for (let i=1;i<=5;i++) {
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        roundResult = playRound(humanSelection, computerSelection);
-        console.log(roundResult)
-    }
-
-    console.log("Final Scores")
-    console.log("Human Score: " + humanScore)
-    console.log("Computer Score: " + computerScore)
-    
-    if (humanScore>computerScore) {
-        console.log("You win!!!")
-    } else if (computerScore>humanScore) {
-        console.log("You lose!!!")
-    } else {
-        console.log("It's a tie!!!")
-    }
-
-}
-
 
 function getComputerChoice() {
     let num = Math.random();
@@ -36,14 +13,11 @@ function getComputerChoice() {
     } 
 }
 
-function getHumanChoice() {
-    return prompt("Rock, paper, Scissors! Please enter your choice:")
-}
 
 
-
-
-function playRound(humanChoice, computerChoice) {
+function playRound(humanChoice) {
+    console.clear();
+    const computerChoice = getComputerChoice();
     humanChoice = humanChoice.toLowerCase();
     let result = "";
     if (humanChoice == 'rock' && computerChoice == 'Scissors') {
@@ -71,10 +45,58 @@ function playRound(humanChoice, computerChoice) {
         result = "You lose the round";
         computerScore = computerScore + 1;
     }
-    return result;
+    
+    if ((humanScore + computerScore >= 5)) {
+        const results = document.querySelector(".results");
+        results.innerHTML = "";  // Clear previous results
+
+        if (humanScore > computerScore) {
+            const scoreDisplay = document.createElement("div");
+            scoreDisplay.textContent = `Congrats! You have won! Your score: ${humanScore} | Computer Score: ${computerScore}`;
+            results.appendChild(scoreDisplay);
+        } else if (humanScore < computerScore) {
+            const scoreDisplay = document.createElement("div");
+            scoreDisplay.textContent = `Oh no! You lost... Your score: ${humanScore} | Computer Score: ${computerScore}`;
+            results.appendChild(scoreDisplay);
+        }
+
+        humanScore = 0;
+        computerScore = 0;
+
+    } else {
+        const results = document.querySelector(".results");
+        results.innerHTML = "";  // Clear previous results
+    
+        // Create and add current round result
+        const roundResult = document.createElement("div");
+        roundResult.textContent = result;
+        results.appendChild(roundResult);
+
+        // Create and add scores
+        const scoreDisplay = document.createElement("div");
+        scoreDisplay.textContent = `Human: ${humanScore} | Computer: ${computerScore}`;
+        results.appendChild(scoreDisplay);
+
+        results.style.border = "2px solid rgb(24, 216, 100)";
+        results.style.borderRadius = "8px";
+
+    }
+
+
 }
 
 
-playGame();
+
+
+
+const btnRock = document.querySelector(".btnRock");
+btnRock.addEventListener("click", () => playRound("Rock"));
+
+const btnPaper = document.querySelector(".btnPaper");
+btnPaper.addEventListener("click", () => playRound("Paper"));
+
+const btnScissors = document.querySelector(".btnScissors");
+btnScissors.addEventListener("click", () => playRound("Scissors"));
+  
 
 
